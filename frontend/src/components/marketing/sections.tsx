@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
   ArrowRight, BookOpenCheck, Bot, BrainCircuit, CalendarDays, Check, CheckCircle2, ChevronDown, Crown, Flag,
-  GraduationCap, Lock, MessageSquareText, Route, Sparkles, Swords, Target, Trophy, Users, X, Zap,
+  GraduationCap, Lock, MessageSquareText, Route, Sparkles, Swords, Target, Trophy, Users, X, Zap, 
 } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { Badge, Progress } from "@/components/ui/primitives";
@@ -33,30 +33,63 @@ function SectionHead({ eyebrow, title, body, dark, center = true }: { eyebrow: s
 
 /* ---------------------------------------------------------------- exams strip */
 export const EXAMS = [
-  { code: "JAMB", name: "UTME", color: "#16A34A" }, { code: "WAEC", name: "WASSCE", color: "#0EA5E9" },
-  { code: "NECO", name: "SSCE", color: "#8B5CF6" }, { code: "GCE", name: "Private", color: "#F59E0B" },
-  { code: "NABTEB", name: "Business & Technical", color: "#EF4444" }, { code: "Post-UTME", name: "Screening", color: "#14532D" },
+  { code: "JAMB", name: "UTME", logo: "/logo/jamb.png", color: "#16A34A" }, 
+  { code: "Post-UTME", name: "Screening", color: "#14532D" },
+  { code: "WAEC", name: "WASSCE", logo: "/logo/waec.png", color: "#0EA5E9" },
+  { code: "GCE", name: "Private", color: "#F59E0B" },
+  { code: "NECO", name: "SSCE", logo: "/logo/neco.png", color: "#8B5CF6" },
+  { code: "NABTEB", name: "Business & Technical", color: "#EF4444" }, 
 ];
 
 export function ExamStrip() {
   return (
     <section id="exams" className="border-y border-line bg-white py-10">
       <div className="container">
-        <p className="text-center text-sm font-semibold text-muted">One account. Every major Nigerian examination — each with its own date, subjects and roadmap.</p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {EXAMS.map((e, i) => (
-            <Reveal key={e.code} delay={i * 0.05}>
-              <div className="group flex items-center gap-3 rounded-2xl border border-line bg-canvas px-4 py-3 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white hover:shadow-card">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: e.color }}>
-                  <GraduationCap className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-extrabold leading-tight">{e.code}</p>
-                  <p className="truncate text-xs text-muted">{e.name}</p>
+        <p className="text-center text-sm font-semibold text-muted">
+          One account. Every major Nigerian examination — each with its own
+          date, subjects and roadmap.
+        </p>
+
+        <div className="mt-6 overflow-hidden">
+          <div className="flex w-max animate-marquee gap-5 hover:[animation-play-state:paused]">
+            {[...EXAMS, ...EXAMS].map((e, i) => (
+              <Reveal key={`${e.code}-${i}`} delay={0}>
+                <div className="group flex w-[200px] shrink-0 items-center gap-3 rounded-2xl border border-line bg-canvas px-4 py-3 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white hover:shadow-card">
+                  <span
+                    className={cn(
+                      "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl",
+                      e.logo ? "bg-white p-1" : "text-white",
+                    )}
+                    style={!e.logo ? { background: e.color } : undefined}
+                  >
+                    {e.logo ? (
+                      <img
+                        src={e.logo}
+                        alt={`${e.code} logo`}
+                        className="block h-full w-full object-contain"
+                      />
+                    ) : (
+                      <GraduationCap className="h-5 w-5" />
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-extrabold leading-tight">{e.code}</p>
+                    <p className="truncate text-xs text-muted">{e.name}</p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 mb-8 text-center">
+          <h3 className="text-xl font-extrabold text-ink sm:text-2xl">
+            Every core subject. Every examination rule.
+          </h3>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+            Explore subjects across different academic paths. Your subject
+            requirements depend on your examination and intended course.
+          </p>
         </div>
       </div>
     </section>
@@ -71,25 +104,46 @@ const STEPS = [
   { icon: Trophy, title: "Learn, play and pass", body: "Bite-size lessons, instant-feedback quizzes, streaks, XP and an AI tutor on call." },
 ];
 
+
 export function HowItWorks() {
   return (
     <section id="how" className="py-20 sm:py-28">
       <div className="container">
-        <SectionHead eyebrow="How Kwado AI works" title={<>From “where do I start?” to <span className="text-brand-600">exam-ready</span></>}
-          body="Four simple steps. Kwado figures out what you need, so every minute of study counts." />
-        <div className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <div className="absolute left-0 right-0 top-10 hidden h-0.5 bg-gradient-to-r from-brand-100 via-brand-300 to-brand-100 lg:block" />
+        <SectionHead
+          eyebrow="How Kwado AI works"
+          title={
+            <>
+              From “where do I start?” to{" "}
+              <span className="text-brand-600">exam-ready</span>
+            </>
+          }
+          body="Four simple steps. Kwado figures out what you need, so every minute of study counts."
+        />
+
+        <div className="relative flex flex-col gap-6">
           {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1}>
-              <div className="relative h-full rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex items-center justify-between">
-                  <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow"><s.icon className="h-6 w-6" /></span>
-                  <span className="text-5xl font-extrabold text-slate-100">0{i + 1}</span>
-                </div>
-                <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 text-[15px] text-muted">{s.body}</p>
+            <div
+              key={s.title}
+              className="sticky rounded-3xl border border-line bg-white p-6 shadow-card"
+              style={{
+                top: `${100 + i * 20}px`,
+                zIndex: i + 1,
+                minHeight: "220px",
+              }}
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow">
+                  <s.icon className="h-6 w-6" />
+                </span>
+
+                <span className="text-5xl font-extrabold text-slate-100">
+                  0{i + 1}
+                </span>
               </div>
-            </Reveal>
+
+              <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
+              <p className="mt-2 text-[15px] text-muted">{s.body}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -100,7 +154,7 @@ export function HowItWorks() {
 /* ---------------------------------------------------------------- interactive quiz */
 const DEMO = {
   q: "A bag costs ₦5,000 and is sold at a discount of 20%. What is the selling price?",
-  options: ["₦1,000", "₦4,000", "₦4,800", "₦6,000"],
+  options: ["₦1,000", "₦4,000", "₦4,800"],
   answer: 1,
   explain: "Discount = 20% of ₦5,000 = ₦1,000. Selling price = ₦5,000 − ₦1,000 = **₦4,000**.",
 };
@@ -175,200 +229,183 @@ export function InteractivePreview() {
   );
 }
 
-/* ---------------------------------------------------------------- AI tutor */
-const CHAT = [
-  { me: true, text: "Why is my answer for x² − 9 = 0 wrong? I wrote x = 3." },
-  { me: false, text: "Good start — x = 3 works! But a quadratic usually has **two** roots.\n\n1. Factorise the difference of two squares: $x^2 - 9 = (x-3)(x+3)$\n2. Set each bracket to zero: $x = 3$ **or** $x = -3$\n\nQuick check: what are the roots of $x^2 - 16 = 0$?" },
-];
+/* ---------------------------------------------------------------- study exprience */
 
-export function TutorShowcase() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-120px" });
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const t1 = setTimeout(() => setShown(1), 300);
-    const t2 = setTimeout(() => setShown(2), 1900);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [inView]);
+export function StudyExperience() {
+  const tasks = [
+    { title: "Quadratic equations", type: "Lesson", status: "Done" },
+    { title: "Genetics", type: "20-question practice", status: "Next" },
+    { title: "Concord & Lexis", type: "Revision", status: "Later" },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-ink-deep py-20 text-white sm:py-28">
-      <div className="absolute inset-0 grid-bg-dark" />
-      <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-brand-600/30 blur-[120px]" />
-      <div className="container relative grid items-center gap-12 lg:grid-cols-2 [&>*]:min-w-0">
-        <Reveal className="order-2 lg:order-1">
-          <div ref={ref} className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur sm:p-6">
-            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600"><Bot className="h-5 w-5" /></span>
-              <div><p className="font-bold">Kwado Tutor</p><p className="text-xs text-white/50">JAMB · Mathematics · Quadratic equations</p></div>
-              <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs"><CreditCoin size={14} /> 2 credits / answer</span>
-            </div>
-            <div className="min-h-[300px] space-y-4 py-5">
-              {CHAT.slice(0, shown).map((m, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn("flex", m.me && "justify-end")}>
-                  <div className={cn("max-w-[88%] rounded-2xl px-4 py-3 text-[15px]", m.me ? "rounded-br-md bg-brand-600" : "rounded-bl-md bg-white text-ink")}>
-                    {m.me ? m.text : <Markdown>{m.text}</Markdown>}
-                  </div>
-                </motion.div>
-              ))}
-              {shown === 1 && (
-                <div className="flex gap-1.5 rounded-2xl bg-white/10 px-4 py-3 w-fit" aria-label="Tutor is typing">
-                  {[0, 1, 2].map((i) => <motion.span key={i} className="h-2 w-2 rounded-full bg-white/70" animate={{ y: [0, -5, 0] }} transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }} />)}
-                </div>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {["Explain quadratic equations simply", "Give me five JAMB-style questions on genetics", "Teach me this step by step"].map((s) => (
-                <span key={s} className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/75">{s}</span>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-        <div className="order-1 lg:order-2">
-          <SectionHead dark center={false} eyebrow="AI tutor" title="A patient tutor who never gets tired of your questions."
-            body="Ask anything, any time. Kwado's tutor explains step by step, uses your exam and subject as context, and grounds answers in your syllabus and your own notes." />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[{ i: MessageSquareText, t: "Step-by-step solutions", b: "Maths in proper notation, not walls of text." },
-              { i: Sparkles, t: "Knows your context", b: "Your exam, subject, topic and the question you missed." },
-              { i: BookOpenCheck, t: "Verified answers win", b: "Official answer keys are never overridden by AI." },
-              { i: CreditCoin as any, t: "Transparent pricing", b: "See the credit cost before you send. Failed answers are refunded." }].map((f) => (
-              <div key={f.t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <f.i className="h-5 w-5 text-brand-400" />
-                <p className="mt-2 font-bold">{f.t}</p>
-                <p className="mt-1 text-sm text-white/60">{f.b}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+    <section className="relative isolate overflow-hidden bg-ink-deep py-14 text-white sm:py-16">
 
-/* ---------------------------------------------------------------- roadmap */
-const ROAD = [
-  { d: "Mon", t: "Quadratic equations — lesson", k: "Lesson", s: "done" },
-  { d: "Tue", t: "Practice: Genetics (20 questions)", k: "Practice", s: "done" },
-  { d: "Wed", t: "Concord & Lexis — revision", k: "Revision", s: "current" },
-  { d: "Thu", t: "Practice: Current electricity", k: "Practice", s: "upcoming" },
-  { d: "Sat", t: "Full JAMB mock examination", k: "Mock", s: "upcoming" },
-];
+      {/* Retained dark grid background */}
+      <div className="pointer-events-none absolute inset-0 grid-bg-dark" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-brand-600/25 blur-[120px]" />
 
-export function RoadmapPreview() {
-  return (
-    <section className="py-20 sm:py-28">
-      <div className="container grid items-center gap-12 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="container relative grid items-center gap-8 lg:grid-cols-2">
+
+        {/* LEFT: Main information */}
         <div>
-          <SectionHead center={false} eyebrow="Personalised study roadmap" title="Know exactly what to study today."
-            body="Your roadmap is built from your diagnostic results, topic mastery, study time and exam date — and it adapts as you improve. Each exam gets its own plan." />
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            {[["Weak topics first", Target], ["Weekly revision", CalendarDays], ["Mock exams built in", Flag]].map(([t, I]: any) => (
-              <div key={t} className="min-w-0 rounded-2xl border border-line bg-white p-3 text-center shadow-card sm:p-4"><I className="mx-auto h-5 w-5 text-brand-600" /><p className="mt-2 text-sm font-semibold">{t}</p></div>
-            ))}
-          </div>
-        </div>
-        <Reveal>
-          <div className="rounded-3xl border border-line bg-white p-5 shadow-lift sm:p-7">
-            <div className="flex items-center justify-between">
-              <div><p className="text-sm text-muted">JAMB UTME roadmap</p><p className="text-xl font-extrabold">Week 6 of 12</p></div>
-              <Badge tone="dark">47 days left</Badge>
-            </div>
-            <Progress value={52} className="mt-4" />
-            <ol className="relative mt-6 space-y-3 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-0.5 before:bg-line">
-              {ROAD.map((r, i) => (
-                <motion.li key={r.t} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                  className={cn("relative flex items-center gap-4 rounded-2xl p-2 pr-3", r.s === "current" && "bg-brand-50 ring-1 ring-brand-200")}>
-                  <span className={cn("relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                    r.s === "done" ? "bg-brand-600 text-white" : r.s === "current" ? "bg-white text-brand-700 ring-2 ring-brand-500" : "bg-slate-100 text-muted")}>
-                    {r.s === "done" ? <Check className="h-4 w-4" /> : r.d}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className={cn("truncate font-semibold", r.s === "done" && "text-muted line-through")}>{r.t}</p>
-                    <p className="text-xs text-muted">{r.k}</p>
-                  </div>
-                  {r.s === "current" && <span className="rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">Today</span>}
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-400">
+            Your study experience
+          </p>
 
-/* ---------------------------------------------------------------- gamification */
-export function Gamification() {
-  const [unlocked, setUnlocked] = useState(false);
-  return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="container">
-        <SectionHead eyebrow="Gamified, not childish" title={<>Come back tomorrow. <span className="text-brand-600">And the day after.</span></>}
-          body="XP, levels, streaks, badges, missions and leaderboards turn consistent study into a habit you'll actually enjoy." />
-        <div className="grid gap-4 md:grid-cols-6">
-          <Reveal className="md:col-span-2">
-            <div className="h-full rounded-3xl bg-ink p-6 text-white">
-              <div className="flex items-center gap-2"><Flame size={40} /><span className="text-5xl font-extrabold">12</span></div>
-              <p className="mt-2 font-bold">Day streak</p>
-              <p className="mt-1 text-sm text-white/60">Learn a little every day. Streak freezes protect you on busy days.</p>
-              <div className="mt-5 flex justify-between">{"MTWTFSS".split("").map((d, i) => <span key={i} className={cn("flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold", i < 6 ? "bg-flame text-white" : "bg-white/10")}>{d}</span>)}</div>
-            </div>
-          </Reveal>
-          <Reveal className="md:col-span-2" delay={0.05}>
-            <div className="h-full rounded-3xl border border-line bg-canvas p-6">
-              <div className="flex items-center gap-2"><XPGem size={30} /><span className="text-3xl font-extrabold">Level 7</span></div>
-              <p className="mt-1 text-sm text-muted">2,640 / 2,800 XP</p>
-              <Progress value={86} className="mt-3 h-3" />
-              <div className="mt-5 space-y-2 text-sm">
-                {[["Correct answer", "+2 XP"], ["Lesson completed", "+20 XP"], ["Perfect quiz", "+20 XP bonus"], ["Mission complete", "+10–100 XP"]].map(([a, b]) => (
-                  <div key={a} className="flex justify-between"><span className="text-muted">{a}</span><span className="font-bold text-brand-700">{b}</span></div>
-                ))}
+          <h2 className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl">
+            Guidance, a plan, and progress — all in one place.
+          </h2>
+
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
+            Everything you need to prepare with direction,
+            understand difficult topics and stay consistent.
+          </p>
+
+          <div className="mt-7 space-y-5">
+
+            <div className="flex gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600/15 text-brand-400">
+                <Bot className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-bold">AI tutor</p>
+                <p className="mt-1 text-sm text-white/60">
+                  Step-by-step explanations based on your exam,
+                  subject and syllabus.
+                </p>
               </div>
             </div>
-          </Reveal>
-          <Reveal className="md:col-span-2" delay={0.1}>
-            <div className="h-full rounded-3xl border border-line bg-canvas p-6">
-              <p className="font-bold">Daily missions</p>
-              <div className="mt-4 space-y-4">
-                {[["Complete one mathematics lesson", 1, 1, 15], ["Answer 15 questions", 11, 15, 20], ["Ask the AI tutor one question", 0, 1, 10]].map(([t, p, n, x]: any) => (
-                  <div key={t}>
-                    <div className="flex justify-between text-sm"><span className="font-semibold">{t}</span><span className="text-xs font-bold text-brand-700">+{x} XP</span></div>
-                    <Progress value={(p / n) * 100} className="mt-1.5 h-2" />
+
+            <div className="flex gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600/15 text-brand-400">
+                <Target className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-bold">Personalised roadmap</p>
+                <p className="mt-1 text-sm text-white/60">
+                  Prioritises weak topics and adapts to your
+                  available time and exam date.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600/15 text-brand-400">
+                <Flame className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-bold">Progress that keeps you going</p>
+                <p className="mt-1 text-sm text-white/60">
+                  Build streaks, earn XP and complete daily missions.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <p className="mt-6 text-xs text-white/40">
+            Official answer keys remain the source of truth.
+          </p>
+        </div>
+
+        {/* RIGHT: Combined Kwado interface preview */}
+        <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-4 shadow-2xl backdrop-blur sm:p-5">
+
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600">
+              <Bot className="h-5 w-5" />
+            </span>
+
+            <div>
+              <p className="font-bold">Kwado study space</p>
+              <p className="text-xs text-white/50">Your learning at a glance</p>
+            </div>
+
+            <span className="ml-auto rounded-full bg-white/10 px-3 py-1 text-xs">
+              JAMB · Maths
+            </span>
+          </div>
+
+          {/* Tutor preview */}
+          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-brand-400">
+              Ask your tutor
+            </p>
+
+            <p className="mt-2 rounded-xl rounded-tr-sm bg-brand-600 px-3 py-2 text-sm">
+              Why does x² − 9 have two roots?
+            </p>
+
+            <div className="mt-3 rounded-xl rounded-tl-sm bg-white p-3 text-ink">
+              <p className="text-sm font-bold">Let's break it down.</p>
+              <p className="mt-1 text-sm">
+                x² − 9 = (x − 3)(x + 3)
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Therefore, x = 3 or x = −3.
+              </p>
+            </div>
+          </div>
+
+          {/* Roadmap preview */}
+          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <p className="text-sm font-bold">Today's roadmap</p>
+              <span className="text-xs text-brand-400">3 tasks</span>
+            </div>
+
+            <div className="space-y-3">
+              {tasks.map((task, i) => (
+                <div key={task.title} className="flex items-center gap-3">
+                  <span
+                    className={cn(
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs",
+                      i === 0
+                        ? "bg-brand-600 text-white"
+                        : "bg-white/10 text-white/60"
+                    )}
+                  >
+                    {i === 0 ? <Check className="h-4 w-4" /> : i + 1}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">{task.title}</p>
+                    <p className="text-xs text-white/40">{task.type}</p>
                   </div>
-                ))}
+
+                  <span
+                    className={cn(
+                      "text-xs font-semibold",
+                      i === 0 ? "text-brand-400" : "text-white/40"
+                    )}
+                  >
+                    {task.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Gamification preview */}
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-3 rounded-xl bg-white/[0.06] p-3">
+              <Flame className="h-6 w-6 text-orange-400" />
+              <div>
+                <p className="font-bold">12-day streak</p>
+                <p className="text-xs text-white/40">Keep showing up</p>
               </div>
             </div>
-          </Reveal>
-          <Reveal className="md:col-span-4" delay={0.05}>
-            <div className="h-full rounded-3xl border border-line bg-canvas p-6">
-              <div className="flex items-center justify-between">
-                <p className="font-bold">Badges worth earning</p>
-                <button onClick={() => { setUnlocked(true); fireConfetti(); }} className="text-sm font-semibold text-brand-700 hover:underline">{unlocked ? "Unlocked!" : "Tap to unlock one"}</button>
-              </div>
-              <div className="mt-5 grid grid-cols-3 gap-4 sm:grid-cols-6">
-                {[["First Steps", "footprints", "bronze", true], ["Seven-Day Streak", "flame", "silver", true], ["Quiz Champion", "trophy", "silver", true],
-                  ["Maths Master", "sigma", "gold", unlocked], ["Consistency King", "crown", "gold", false], ["Exam Ready", "graduation-cap", "emerald", false]].map(([n, i, t, e]: any) => (
-                  <motion.div key={n} className="flex flex-col items-center text-center" animate={n === "Maths Master" && unlocked ? { scale: [1, 1.25, 1], rotate: [0, -8, 8, 0] } : {}}>
-                    <BadgeMedal icon={i} tier={t} earned={e} size={60} />
-                    <p className="mt-2 text-xs font-semibold leading-tight">{n}</p>
-                  </motion.div>
-                ))}
+
+            <div className="flex items-center gap-3 rounded-xl bg-white/[0.06] p-3">
+              <Zap className="h-6 w-6 text-brand-400" />
+              <div>
+                <p className="font-bold">Level 7</p>
+                <p className="text-xs text-white/40">2,640 XP</p>
               </div>
             </div>
-          </Reveal>
-          <Reveal className="md:col-span-2" delay={0.1}>
-            <div className="h-full rounded-3xl border border-line bg-canvas p-6">
-              <div className="flex items-center justify-between"><p className="font-bold">Weekly league</p><Crown className="h-5 w-5 text-gold" /></div>
-              <ol className="mt-4 space-y-2">
-                {[["Tobi A.", 1840], ["You", 1710], ["Learner #04821", 1655], ["Zainab M.", 1490]].map(([n, x]: any, i) => (
-                  <li key={n} className={cn("flex items-center gap-3 rounded-xl px-3 py-2 text-sm", n === "You" ? "bg-brand-600 text-white" : "bg-white")}>
-                    <span className="w-4 font-bold">{i + 1}</span><span className="flex-1 font-semibold">{n}</span><span className="font-bold">{x} XP</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-xs text-muted">Privacy first: show your name, appear anonymous, or hide entirely.</p>
-            </div>
-          </Reveal>
+          </div>
+
         </div>
       </div>
     </section>
@@ -376,30 +413,30 @@ export function Gamification() {
 }
 
 /* ---------------------------------------------------------------- subjects */
-const SUBJECTS = [["English Language", "languages"], ["Mathematics", "sigma"], ["Physics", "atom"], ["Chemistry", "flask-conical"], ["Biology", "leaf"],
-  ["Economics", "trending-up"], ["Government", "landmark"], ["Literature in English", "book-open"], ["Geography", "globe"], ["Commerce", "store"],
-  ["Agricultural Science", "sprout"], ["Civic Education", "users"], ["Further Mathematics", "pi"], ["Financial Accounting", "calculator"],
-  ["Christian Religious Studies", "church"], ["Islamic Studies", "moon-star"]];
+// const SUBJECTS = [["English Language", "languages"], ["Mathematics", "sigma"], ["Physics", "atom"], ["Chemistry", "flask-conical"], ["Biology", "leaf"],
+//   ["Economics", "trending-up"], ["Government", "landmark"], ["Literature in English", "book-open"], ["Geography", "globe"], ["Commerce", "store"],
+//   ["Agricultural Science", "sprout"], ["Civic Education", "users"], ["Further Mathematics", "pi"], ["Financial Accounting", "calculator"],
+//   ["Christian Religious Studies", "church"], ["Islamic Studies", "moon-star"]];
 
-export function SubjectCoverage() {
-  return (
-    <section className="py-20 sm:py-28">
-      <div className="container">
-        <SectionHead eyebrow="Subject coverage" title="Every core subject. Every examination rule." body="Science, arts and commercial subjects, with each exam's compulsory subjects and subject limits built in." />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {SUBJECTS.map(([n, i], idx) => (
-            <Reveal key={n} delay={(idx % 4) * 0.04}>
-              <div className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 transition hover:border-brand-300 hover:shadow-card">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white"><DynIcon name={i} className="h-5 w-5" /></span>
-                <span className="text-sm font-semibold leading-tight">{n}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+// export function SubjectCoverage() {
+//   return (
+//     <section className="py-20 sm:py-28">
+//       <div className="container">
+//         <SectionHead eyebrow="Subject coverage" title="Every core subject. Every examination rule." body="Science, arts and commercial subjects, with each exam's compulsory subjects and subject limits built in." />
+//         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+//           {SUBJECTS.map(([n, i], idx) => (
+//             <Reveal key={n} delay={(idx % 4) * 0.04}>
+//               <div className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 transition hover:border-brand-300 hover:shadow-card">
+//                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white"><DynIcon name={i} className="h-5 w-5" /></span>
+//                 <span className="text-sm font-semibold leading-tight">{n}</span>
+//               </div>
+//             </Reveal>
+//           ))}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 /* ---------------------------------------------------------------- pricing */
 const PACKAGES = [
@@ -412,41 +449,171 @@ const COSTS = [["Daily practice quiz (10 questions)", 5], ["Topic quiz (20 quest
   ["AI topic explanation", 3], ["AI roadmap generation", 15], ["Uploaded document analysis", 10]];
 
 export function Pricing() {
+  const [showCosts, setShowCosts] = useState(false);
+  useEffect(() => {
+    if (!showCosts) return;
+
+    let startY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+
+      if (Math.abs(currentY - startY) > 80) {
+        setShowCosts(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [showCosts]);
   return (
-    <section id="pricing" className="bg-white py-20 sm:py-28">
+    <section id="pricing" className=" bg-inherit py-20 sm:py-28 ">
+      <div className="absolute inset-0 grid-bg-dark" />
       <div className="container">
-        <SectionHead eyebrow="Simple credit pricing" title="Pay only for what you use." body="No subscriptions. 1 credit = ₦10. Every new student gets 100 free credits — and you always see the cost before you start." />
-        <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-none max-lg:-mx-4 max-lg:snap-x max-lg:px-4 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        <SectionHead
+          eyebrow="Simple credit pricing"
+          title="Pay only for what you use."
+          body="No subscriptions. 1 credit = ₦10. Every new student gets 100 free credits — and you always see the cost before you start."
+        />
+
+        <div className="mb-8 flex justify-center">
+          <button
+            onClick={() => setShowCosts(true)}
+            className="rounded-full border border-brand-600 px-5 py-2.5 text-sm font-bold text-brand-700 transition hover:bg-brand-600 hover:text-white"
+          >
+            View credit costs
+          </button>
+        </div>
+        <div className="flex gap-4 overflow-x-auto  scrollbar-none max-lg:-mx-4 max-lg:snap-x max-lg:px-4 lg:grid lg:grid-cols-5 lg:overflow-visible ">
           {PACKAGES.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.05} className="w-[230px] shrink-0 snap-center lg:w-auto">
-              <div className={cn("relative flex h-full flex-col rounded-3xl border p-6 transition hover:-translate-y-1",
-                p.featured ? "border-brand-600 bg-ink text-white shadow-glow" : "border-line bg-canvas hover:shadow-lift")}>
-                {p.featured && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">Most popular</span>}
-                <p className={cn("font-bold", p.featured ? "text-brand-400" : "text-brand-700")}>{p.name}</p>
-                <div className="mt-3 flex items-center gap-2"><CreditCoin size={26} /><span className="text-4xl font-extrabold">{p.credits.toLocaleString()}</span></div>
-                <p className={cn("text-sm", p.featured ? "text-white/60" : "text-muted")}>credits</p>
+            <Reveal
+              key={p.name}
+              delay={i * 0.05}
+              className="w-[230px] shrink-0 snap-center lg:w-auto"
+            >
+              <div
+                className={cn(
+                  "relative flex h-full flex-col rounded-3xl border p-6 transition hover:-translate-y-1",
+                  p.featured
+                    ? "border-brand-600 bg-ink text-white shadow-glow"
+                    : "border-line bg-canvas hover:shadow-lift",
+                )}
+              >
+                {p.featured && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">
+                    Most popular
+                  </span>
+                )}
+                <p
+                  className={cn(
+                    "font-bold",
+                    p.featured ? "text-brand-400" : "text-brand-700",
+                  )}
+                >
+                  {p.name}
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <CreditCoin size={26} />
+                  <span className="text-4xl font-extrabold">
+                    {p.credits.toLocaleString()}
+                  </span>
+                </div>
+                <p
+                  className={cn(
+                    "text-sm",
+                    p.featured ? "text-white/60" : "text-muted",
+                  )}
+                >
+                  credits
+                </p>
                 <p className="mt-5 text-2xl font-extrabold">{naira(p.price)}</p>
-                <p className={cn("text-xs", p.featured ? "text-white/60" : "text-muted")}>≈ {Math.floor(p.credits / 5)} daily quizzes</p>
-                <Link href="/register" className={cn("mt-6", buttonClass(p.featured ? "primary" : "secondary", "md", "w-full"))}>Choose {p.name}</Link>
+                <p
+                  className={cn(
+                    "text-xs",
+                    p.featured ? "text-white/60" : "text-muted",
+                  )}
+                >
+                  ≈ {Math.floor(p.credits / 5)} daily quizzes
+                </p>
+                <Link
+                  href="/register"
+                  className={cn(
+                    "mt-6",
+                    buttonClass(
+                      p.featured ? "primary" : "secondary",
+                      "md",
+                      "w-full",
+                    ),
+                  )}
+                >
+                  Choose {p.name}
+                </Link>
               </div>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10">
-          <div className="rounded-3xl border border-line bg-canvas p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div><p className="text-lg font-bold">What things cost</p><p className="text-sm text-muted">Prices are shown before every paid activity. Failed AI responses are refunded automatically.</p></div>
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-700"><Users className="h-4 w-4" /> Earn 20% back in credits on friends&apos; purchases</p>
-            </div>
-            <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
-              {COSTS.map(([a, c]) => (
-                <div key={a as string} className="flex items-center justify-between border-b border-dashed border-line py-3 text-[15px]">
-                  <span>{a}</span><span className="flex items-center gap-1 font-bold"><CreditCoin size={16} />{c}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+        
+<div
+  className={cn(
+    "fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5 transition-all duration-700",
+    showCosts
+      ? "visible opacity-100"
+      : "invisible pointer-events-none opacity-0"
+  )}
+  onClick={() => setShowCosts(false)}
+>
+  <div
+    className={cn(
+      "relative max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line bg-canvas p-6 shadow-2xl transition-all duration-500 sm:p-8",
+      showCosts
+        ? "translate-y-0 scale-100"
+        : "translate-y-12 scale-90"
+    )}
+    onClick={(e) => e.stopPropagation()}
+  >
+    <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p className="text-lg font-bold">What things cost</p>
+        <p className="text-sm text-muted">
+          Prices are shown before every paid activity. Failed AI responses
+          are refunded automatically.
+        </p>
+      </div>
+
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+        <Users className="h-4 w-4" />
+        Earn 20% back in credits on friends&apos; purchases
+      </p>
+    </div>
+
+    <button
+      onClick={() => setShowCosts(false)}
+      className="absolute right-5 top-5 rounded-full bg-white p-2 text-muted hover:text-ink"
+      aria-label="Close"
+    >
+      ✕
+    </button>
+
+    <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
+      {COSTS.map(([a, c]) => (
+        <div
+          key={a as string}
+          className="flex items-center justify-between border-b border-dashed border-line py-3 text-[15px]"
+        >
+          <span>{a}</span>
+          <span className="flex items-center gap-1 font-bold">
+            <CreditCoin size={16} />
+            {c}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
       </div>
     </section>
   );
@@ -463,17 +630,39 @@ export function Testimonials() {
   return (
     <section className="py-20 sm:py-28">
       <div className="container">
-        <SectionHead eyebrow="Student stories" title="Built for how Nigerian students really study." />
-        <p className="-mt-8 mb-10 text-center text-xs font-semibold uppercase tracking-wider text-muted">Sample stories for illustration — real student testimonials coming soon</p>
-        <div className="grid gap-5 md:grid-cols-3">
+        <SectionHead
+          eyebrow="Student stories"
+          title="Built for how Nigerian students really study."
+        />
+
+        <p className="-mt-8 mb-10 text-center text-xs font-semibold uppercase tracking-wider text-muted">
+          Sample stories for illustration — real student testimonials coming soon
+        </p>
+
+        <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-6 scrollbar-hide">
           {STORIES.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.08}>
-              <figure className="h-full rounded-3xl border border-line bg-white p-6 shadow-card">
-                <div className="flex gap-0.5 text-gold">{Array.from({ length: 5 }).map((_, j) => <svg key={j} viewBox="0 0 20 20" className="h-4 w-4 fill-current"><path d="m10 1.5 2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z" /></svg>)}</div>
-                <blockquote className="mt-4 text-[15px] leading-relaxed">“{s.q}”</blockquote>
+            <Reveal key={s.n} delay={0}>
+              <figure className="w-[300px] shrink-0 snap-start rounded-3xl border border-line bg-white p-6 shadow-card sm:w-[350px]">
+                <div className="flex gap-0.5 text-gold">
+                  {Array.from({ length: 5 }).map((_, j) => (
+                    <svg key={j} viewBox="0 0 20 20" className="h-4 w-4 fill-current">
+                      <path d="m10 1.5 2.6 5.6 6 .7-4.5 4.1 1.2 6L10 15l-5.3 2.9 1.2-6L1.4 7.8l6-.7z" />
+                    </svg>
+                  ))}
+                </div>
+
+                <blockquote className="mt-4 text-[15px] leading-relaxed">
+                  “{s.q}”
+                </blockquote>
+
                 <figcaption className="mt-5 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-800">{s.n[0]}</span>
-                  <div><p className="font-bold">{s.n}</p><p className="text-xs text-muted">{s.r} · sample</p></div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-800">
+                    {s.n[0]}
+                  </span>
+                  <div>
+                    <p className="font-bold">{s.n}</p>
+                    <p className="text-xs text-muted">{s.r} · sample</p>
+                  </div>
                 </figcaption>
               </figure>
             </Reveal>
@@ -499,7 +688,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="bg-white py-20 sm:py-28">
-      <div className="container max-w-3xl">
+      <div className="container max-w-5xl">
         <SectionHead eyebrow="FAQ" title="Questions, answered." />
         <div className="divide-y divide-line rounded-3xl border border-line bg-canvas">
           {FAQ.map(([q, a], i) => (
@@ -523,28 +712,58 @@ export function Faq() {
 }
 
 /* ---------------------------------------------------------------- CTA */
+
+
 export function FinalCta() {
   return (
-    <section className="px-4 py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-[#F5F8F5] px-4 py-10 sm:py-14">
+      {/* Grid covers the entire section */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(22, 163, 74, 0.16) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(22, 163, 74, 0.16) 1px, transparent 1px)
+          `,
+          backgroundSize: "32px 32px",
+        }}
+      />
+
       <Reveal>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-700 px-6 py-16 text-center text-white sm:px-12">
-          <div className="absolute inset-0 grid-bg-dark opacity-60" />
-          <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-brand-400/40 blur-3xl" />
-          <div className="absolute -bottom-24 -right-10 h-72 w-72 rounded-full bg-ink/40 blur-3xl" />
-          <div className="relative">
-            <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold"><Zap className="h-4 w-4" /> Learn. Play. Practise. Pass.</div>
-            <h2 className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">Every lesson brings you closer to success. Start yours today.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Join free in under a minute and get 100 credits to try everything.</p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/register" className={buttonClass("dark", "lg")}>Start Learning Free <ArrowRight className="h-5 w-5" /></Link>
-              <Link href="/login" className={buttonClass("secondary", "lg", "border-0")}>I already have an account</Link>
-            </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-5 py-8 text-center text-ink sm:py-10">
+          <p className="mb-3 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-700">
+            <Zap className="h-4 w-4" />
+            Learn. Play. Practise. Pass.
+          </p>
+
+          <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight sm:text-4xl">
+            Ready to prepare smarter?
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-lg text-sm text-muted">
+            Your next exam starts with a better plan. Get started with 100 free
+            credits.
+          </p>
+
+          <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link href="/register" className={buttonClass("primary", "md")}>
+              Start Learning Free
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <Link
+              href="/login"
+              className="text-sm font-semibold text-brand-700 hover:underline"
+            >
+              Already have an account? Sign in
+            </Link>
           </div>
         </div>
       </Reveal>
     </section>
   );
 }
+
 
 export function Footer() {
   const cols = [

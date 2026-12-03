@@ -13,37 +13,103 @@ const fadeUp: Variants = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y:
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
+    <section
+      id="home"
+      className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36"
+    >
+      {/* background video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        // poster="/images/hero-poster.jpg"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+      >
+        <source src="/video/hero2.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/90 via-brand-900/70 to-brand-900/90" />
+
       <div className="absolute inset-0 -z-10 grid-bg [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
       <div className="absolute -top-40 left-1/2 -z-10 h-[560px] w-[960px] -translate-x-1/2 rounded-full bg-brand-200/50 blur-[120px]" />
       <div className="container grid items-center gap-14 pb-16 lg:grid-cols-[1.02fr_1fr] lg:gap-10 lg:pb-24">
-        <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="text-center lg:text-left">
-          <motion.div variants={fadeUp} className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 py-1 pl-1 pr-3.5 text-sm font-medium text-brand-800 shadow-card backdrop-blur">
-            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">New</span>
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.08 } } }}
+          className="text-center lg:text-left"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 py-1 pl-1 pr-3.5 text-sm font-medium text-brand-800 shadow-card backdrop-blur"
+          >
+            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+              New
+            </span>
             JAMB · WAEC · NECO · GCE · NABTEB · Post-UTME
           </motion.div>
-          <motion.h1 variants={fadeUp} className="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.1rem]">
-            Your Next Exam Success <span className="relative whitespace-nowrap text-brand-600">Starts Here.
-              <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" aria-hidden>
-                <motion.path d="M2 9c60-6 160-8 296-3" stroke="#86EFAC" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.7, duration: 0.9 }} />
+          <motion.h1
+            variants={fadeUp}
+            className="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.1rem]"
+          >
+            Your Next Exam Success{" "}
+            <span className="relative whitespace-nowrap text-brand-600">
+              Starts Here.
+              <svg
+                className="absolute -bottom-2 left-0 w-full"
+                viewBox="0 0 300 12"
+                fill="none"
+                aria-hidden
+              >
+                <motion.path
+                  d="M2 9c60-6 160-8 296-3"
+                  stroke="#86EFAC"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ delay: 0.7, duration: 0.9 }}
+                />
               </svg>
             </span>
           </motion.h1>
-          <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-lg text-muted sm:text-xl lg:mx-0">
-            Prepare smarter, practise better, and achieve your academic goals with personalised AI-powered learning.
+          <motion.p
+            variants={fadeUp}
+            className="mx-auto mt-6 max-w-xl text-lg text-black sm:text-xl lg:mx-0"
+          >
+            Prepare smarter, practise better, and achieve your academic goals
+            with personalised AI-powered learning.
           </motion.p>
-          <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Link href="/register" className={buttonClass("primary", "lg", "group")}>
-              Start Learning Free <ArrowRight className="h-5 w-5 transition group-hover:translate-x-0.5" />
+          <motion.div
+            variants={fadeUp}
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start"
+          >
+            <Link
+              href="/register"
+              className={buttonClass("primary", "lg", "group")}
+            >
+              Start Learning Free{" "}
+              <ArrowRight className="h-5 w-5 transition group-hover:translate-x-0.5" />
             </Link>
             <a href="#how" className={buttonClass("secondary", "lg")}>
-              <PlayCircle className="h-5 w-5 text-brand-600" /> Explore How It Works
+              <PlayCircle className="h-5 w-5 text-brand-600" /> Explore How It
+              Works
             </a>
           </motion.div>
-          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted lg:justify-start">
-            <span className="inline-flex items-center gap-2"><CreditCoin size={18} /> 100 free credits on sign-up</span>
-            <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-brand-600" /> No password to remember</span>
-            <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-brand-600" /> Works on any phone</span>
+          <motion.div
+            variants={fadeUp}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm  lg:justify-start"
+          >
+            <span className="inline-flex items-center gap-2">
+              <CreditCoin size={18} /> 100 free credits on sign-up
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Check className="h-4 w-4 text-brand-600" /> No password to
+              remember
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Check className="h-4 w-4 text-brand-600" /> Works on any phone
+            </span>
           </motion.div>
         </motion.div>
         <ProductPreview />
