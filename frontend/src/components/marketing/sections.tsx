@@ -338,7 +338,7 @@ export function StudyExperience() {
             </p>
 
             <div className="mt-3 rounded-xl rounded-tl-sm bg-white p-3 text-ink">
-              <p className="text-sm font-bold">Let's break it down.</p>
+              <p className="text-sm font-bold">Let&apos;s break it down.</p>
               <p className="mt-1 text-sm">
                 x² − 9 = (x − 3)(x + 3)
               </p>
@@ -351,7 +351,7 @@ export function StudyExperience() {
           {/* Roadmap preview */}
           <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-bold">Today's roadmap</p>
+              <p className="text-sm font-bold">Today&apos;s roadmap</p>
               <span className="text-xs text-brand-400">3 tasks</span>
             </div>
 
