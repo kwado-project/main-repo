@@ -79,6 +79,11 @@ export async function api<T = any>(path: string, init: RequestInit & { json?: un
   const text = await res.text();
   const data = text ? safeJson(text) : null;
   if (!res.ok) throw new ApiError(res.status, data);
+  // An HTML page where JSON was expected (proxy/tunnel interstitial, wrong BACKEND_URL)
+  // would otherwise reach callers as a string and fail later as e.g. "x.find is not a function".
+  if (typeof data === "string" && res.headers.get("content-type")?.includes("text/html")) {
+    throw new ApiError(502, { detail: "The API returned an HTML page instead of JSON — check BACKEND_URL." });
+  }
   return data as T;
 }
 
